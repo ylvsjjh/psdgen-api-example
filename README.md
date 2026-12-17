@@ -4,7 +4,15 @@
 
 **提交超时了？** 用原来的报价编号和点数重试 `submit`。已有任务会返回原来的 `job_id`。重新执行 `quote` 会创建新项目和新报价。
 
-[完整 API 文档](https://www.psdgen.com/developers/api) · [智能对象教程](https://www.psdgen.com/guides/psd-smart-objects) · [OpenAPI](https://www.psdgen.com/openapi.json)
+[完整 API 文档](https://www.psdgen.com/developers/api?utm_source=github) · [智能对象教程](https://www.psdgen.com/guides/psd-smart-objects?utm_source=github) · [OpenAPI](https://www.psdgen.com/openapi.json)
+
+[下载 Postman 只读集合](https://raw.githubusercontent.com/ylvsjjh/psdgen-api-example/main/PSDGen-readonly.postman_collection.json) · [使用步骤](#postman)
+
+## API 密钥可以直接用在 MCP 上吗？
+
+`psk_` 开头的密钥只用于 `https://www.psdgen.com/v1` 下的开放 API。本示例和 Postman 都可以用它发请求，无需在请求中填写账号密码。
+
+如果要让 AI 助手操作，请在支持远程 MCP 和 OAuth 的客户端添加 `https://www.psdgen.com/mcp`，按提示登录 PSDGen 并授权。给 MCP 手填 API 密钥会返回 401。移除手动设置的请求头后重新连接，详见 [MCP 授权说明](https://www.psdgen.com/developers/mcp?utm_source=github#auth)。
 
 ## 1. 检查权限
 
@@ -26,6 +34,16 @@ read -rs PSDGEN_API_KEY && export PSDGEN_API_KEY && node run.mjs check
 
 - `projects:write`、`assets:write`、`templates:write`
 - `jobs:write`、`jobs:read`
+
+<a id="postman"></a>
+
+### 在 Postman 里先试一条只读请求
+
+1. 在 Postman 中点击 **Import**，选择本仓库的 [PSDGen-readonly.postman_collection.json](PSDGen-readonly.postman_collection.json)。集合里只有一条 GET 请求，不会新建项目、上传文件或提交出图。
+2. 在当前环境添加变量 `PSDGEN_API_KEY`，仅设置本地值并标为敏感。只填密钥本身，保留集合预设的 Bearer Token，避免重复添加前缀。不要将真实密钥提交到仓库。
+3. 确认目标为 `https://www.psdgen.com/v1/account/limits`，点击 **Send**。响应 200 表示凭据有效。继续检查 `available_operations` 是否包含 `render`，并对照上面的 `key.scopes`。限定项目的密钥也能查询权限。后面的 Node.js 示例会新建项目，需要 `key.project_ids` 为 `null`。
+
+要查看其他请求，可导入[完整 OpenAPI](https://www.psdgen.com/openapi.json) 或复制[官网的 cURL 示例](https://www.psdgen.com/developers/api?utm_source=github#verify)。
 
 ## 2. 先拿一份报价
 
@@ -85,6 +103,7 @@ const idempotencyKey = 'sample-' + id;
 
 ## 常见问题
 
-- **401 或 403**　检查 API 密钥、项目范围、账户可用状态和权限。用 `check` 核实当前环境。
+- **401 · `invalid_key`**　检查请求地址是否包含 `/v1/`、密钥是否过期或已吊销，以及请求头里是否重复写了 `Bearer`。修正后先运行 `node run.mjs check`。
+- **403 · `insufficient_scope`**　可以在 Postman 响应中查看 `error.details.required_scope`，再对照 `node run.mjs check` 输出的权限列表。若是其他错误码，按响应中的 `error.code` 查[常见错误](https://www.psdgen.com/developers/api?utm_source=github#errors)。
 - **报价已过期**　先确认原报价没有提交成功，再决定是否重新报价。
-- **只换了一张图，如何批量出图？**　这个示例只提交一张样图。批量生产前还要验收样张、发布模板，详见[模板发布与批量流程](https://www.psdgen.com/developers/api#publish)。
+- **只换了一张图，如何批量出图？**　这个示例只提交一张样图。批量生产前还要验收样张、发布模板，详见[模板发布与批量流程](https://www.psdgen.com/developers/api?utm_source=github#publish)。

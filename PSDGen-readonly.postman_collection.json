@@ -1,0 +1,38 @@
+{
+  "info": {
+    "name": "PSDGen · 只读验证 API 密钥",
+    "description": "在本地环境变量 PSDGEN_API_KEY 中填写密钥本身。此集合仅向 www.psdgen.com 查询一次账户权限，不上传、不报价、不提交任务。MCP 连接请使用 OAuth。 https://www.psdgen.com/developers/api?utm_source=github#verify",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "验证密钥并查看权限",
+      "request": {
+        "method": "GET",
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{PSDGEN_API_KEY}}", "type": "string" }] },
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "https://www.psdgen.com/v1/account/limits",
+        "description": "返回 200 表示凭据有效。再检查 env、available_operations、key.scopes 和 key.project_ids。401 时检查是否误填了 Bearer 前缀。"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('凭据有效，响应状态为 200', function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "  pm.test('包含操作和密钥的授权范围', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.available_operations).to.be.an('array');",
+              "    pm.expect(body.key.scopes).to.be.an('array');",
+              "    pm.expect(body.key.project_ids === null || Array.isArray(body.key.project_ids)).to.be.true;",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
