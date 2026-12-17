@@ -1,0 +1,12 @@
+.env*
+*.pem
+*.key
+*.log
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.psd
+result-*
+.DS_Store
+node_modules/
