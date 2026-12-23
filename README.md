@@ -2,6 +2,8 @@
 
 用一张商品图替换模板里的 `sucai1`，先看单张报价，确认后出一张样图。这个示例由 PSDGen 团队提供，只用 Node.js 22 及以上版本的内置模块。
 
+**只想按 SKU 整理商品图？** [免费离线清单工具与 100 款示例](sku/)可以生成导入 CSV，检查 300 个预期图位有没有缺图、重图或多图。下载后在浏览器打开即可。另见[两款印花的六张成品](https://www.psdgen.com/examples/t-shirt-print?utm_source=github#outputs)和[按 SKU 打包教程](https://www.psdgen.com/guides/batch-sku-export?utm_source=github)。
+
 **提交超时了？** 用原来的报价编号和点数重试 `submit`。已有任务会返回原来的 `job_id`。重新执行 `quote` 会创建新项目和新报价。
 
 [完整 API 文档](https://www.psdgen.com/developers/api?utm_source=github) · [智能对象教程](https://www.psdgen.com/guides/psd-smart-objects?utm_source=github) · [OpenAPI](https://www.psdgen.com/openapi.json)
