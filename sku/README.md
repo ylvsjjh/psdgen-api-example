@@ -1,10 +1,25 @@
 # 100 款印花 × 3 份 PSD，怎样按 SKU 核对 300 张商品图？
 
-[下载离线清单工具（单个 HTML 文件）](https://raw.githubusercontent.com/ylvsjjh/psdgen-api-example/main/sku/psdgen-sku.html) · [两款印花的导入 CSV](tee-2.csv) · [300 条预期路径](expected-300.csv)
+[下载离线清单工具（单个 HTML 文件）](https://raw.githubusercontent.com/ylvsjjh/psdgen-api-example/main/sku/psdgen-sku.html) · [两款试用表](tee-2.csv) · [100 款导入表](tee-100.csv) · [300 条预期路径](expected-300.csv) · [6 张预览 ZIP](tee-6-previews.zip)
 
 PSDGen 是在线 PSD 批量套图工具。卖家可以把一款印花放进多份 PSD 模板，分别生成平铺、上身和细节图，打包时每个 SKU 一个文件夹。这里的免费小工具负责**准备导入清单、核对交付目录**。可以单独使用，也可以拿来检查其他工具导出的同类目录。
 
 如果浏览器显示 HTML 源码，打开 [文件页](psdgen-sku.html)，点右上角的下载图标保存为 `psdgen-sku.html`，再用桌面浏览器打开。无需安装或登录。工具只取文件名和相对路径，不读取图片内容，不上传文件，也不在浏览器中保存清单。只有主动点击教程链接才会前往网站。
+
+## 100 张不同印花和 3 份 PSD，怎样在线做 300 张 T 恤商品图并按款打包？
+
+把平铺、模特和细节三份 PSD 中要替换的区域设为图片智能对象。用 PSDGen 按款导入 100 张印花，每张印花套用全部三份模板。无需安装 Photoshop。余额、存储空间和本月额度充足时，网页只需确认一次。全部交付后下载一个 ZIP，按款分成 100 个文件夹，每款 3 张。
+
+1. **先看交付目录。** 下载并解压[两款预览 ZIP](https://www.psdgen.com/downloads/tee-6-previews.zip)，在离线工具默认的两款示例下，选择包含 `TS-001` 和 `TS-002` 的上级目录。应当匹配 6 个图位。包内是官网实图缩小裁边后的 WebP 预览，正式出图可选 JPG 或 PNG。
+2. **准备 100 款。** 将[导入表](tee-100.csv)改成实际的款号、图层名和印花文件名。第一、二款对应官网樱桃和闪电印花，后 98 个文件名是占位示例。三个图位用同一款印花、替换的图层同名时，保留空白的 `slot`。在「导入多款图片」一起选中清单和图片。
+3. **核算这批图。** 按每次最多提交 200 张的条件，300 张新图由网页按整款分为 66 款（198 张）和 34 款（102 张）。检查本月剩余额度至少还有 300 张。三份模板长边均不超过 1600 px 时，300 张小图按每张 ¥0.02 试算共 ¥6。需要充值时最低档为 ¥20。见[官网操作和三档费用算例](https://www.psdgen.com/examples/t-shirt-print?utm_source=github#cost-100)，下单前以实际报价为准。
+4. **检查 300 个位置。** 使用示例款号和图位时可直接对照[核对表](expected-300.csv)。改名后用离线工具重建清单。路径不含扩展名，方便匹配不同格式。300 行是预期位置，实图样本只覆盖前两款。
+
+## How to batch 100 designs across 3 PSD mockups and get a ZIP with one folder per SKU
+
+PSDGen is an online bulk PSD mockup tool. Pair each of 100 transparent PNG prints with three T-shirt PSD templates that have image Smart Objects. With sufficient balance, storage and monthly quota, confirm once in the web app. At 200 images per submission, it groups complete SKUs into 198 and 102 images. When all 300 images are ready, download one ZIP with 100 folders, each containing a flat lay, a model shot and a detail view.
+
+Try the [six real previews](tee-6-previews.zip) with the offline checker before preparing a full batch. The [100-row import CSV](tee-100.csv) maps prints to SKUs. The [300-row checklist](expected-300.csv) describes expected output paths. Only the first two prints have matching samples. The offline checker is free and checks paths only. For rendering costs and limits see the [worked example](https://www.psdgen.com/examples/t-shirt-print?utm_source=github#cost-100) and [price calculator](https://www.psdgen.com/pricing?skus=100&small=2&large=1&utm_source=github).
 
 ## 先用两款试一次
 
