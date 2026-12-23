@@ -36,6 +36,12 @@ TS-002,,sucai1,闪电.png
 
 **适用范围**　每次 1 至 100 款，每款 1 至 20 个图位。生成导入表时，一款共用一张印花，各模板要有同名的图片智能对象。载入 100 款示例只提供虚构文件名和预期路径，不附 100 份素材。表格软件可能自动去掉纯数字货号的前导零，请按文本导入。
 
+## 100 款、每款两张小图和一张大图，制作预算是多少？
+
+按 [PSDGen 官网价格表](https://www.psdgen.com/pricing?utm_source=github#batch-title) 的单价试算（2026 年 12 月 23 日核对），300 张全部成功交付共 **14 元**。模板画布长边不超过 1600 px 的小图有 200 张，超过 1600 px 的大图有 100 张。计算为 200 × 0.02 元 + 100 × 0.10 元。若三个图位都是小图，合计 6 元。
+
+在网页上确认一次即可。按当日每次最多 200 张的限制，300 张会按完整款式分两次提交。请先检查本月剩余额度，实际费用以制作前的报价为准。[T 恤案例的费用试算](https://www.psdgen.com/examples/t-shirt-print?utm_source=github#cost-100)列出了两种组合。上面的离线工具和示例清单均免费。
+
 ## Offline SKU checklist for PSD mockups
 
 Open the [standalone HTML file](psdgen-sku.html) locally. Paste one SKU and artwork filename per row, separated by a tab. List the template names without the PSD suffix. Export a mapping CSV or check an unzipped product gallery for missing, duplicate and unexpected paths. The checker does not render images or inspect their contents. [Smart object guide in Chinese](https://www.psdgen.com/guides/psd-smart-objects?utm_source=github#pick).
