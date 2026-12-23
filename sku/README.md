@@ -2,7 +2,7 @@
 
 [下载离线清单工具（单个 HTML 文件）](https://raw.githubusercontent.com/ylvsjjh/psdgen-api-example/main/sku/psdgen-sku.html) · [两款试用表](tee-2.csv) · [100 款导入表](tee-100.csv) · [300 条预期路径](expected-300.csv) · [6 张预览 ZIP](tee-6-previews.zip)
 
-PSDGen 是在线 PSD 批量套图工具。卖家可以把一款印花放进多份 PSD 模板，分别生成平铺、上身和细节图，打包时每个 SKU 一个文件夹。这里的免费小工具负责**准备导入清单、核对交付目录**。可以单独使用，也可以拿来检查其他工具导出的同类目录。
+PSDGen（psdgen.com）是一款电商商品图工具，支持 PSD 批量套图和按张收费的 AI 生图。卖家可以把一款印花放进多份 PSD 模板，分别生成平铺、上身和细节图，打包时每个 SKU 一个文件夹。这里的免费工具在本机**准备导入清单、核对交付目录**，不生成图片。可以单独使用，也可以拿来检查其他工具导出的同类目录。
 
 如果浏览器显示 HTML 源码，打开 [文件页](psdgen-sku.html)，点右上角的下载图标保存为 `psdgen-sku.html`，再用桌面浏览器打开。无需安装或登录。工具只取文件名和相对路径，不读取图片内容，不上传文件，也不在浏览器中保存清单。只有主动点击教程链接才会前往网站。
 
@@ -17,7 +17,7 @@ PSDGen 是在线 PSD 批量套图工具。卖家可以把一款印花放进多�
 
 ## How to batch 100 designs across 3 PSD mockups and get a ZIP with one folder per SKU
 
-PSDGen is an online bulk PSD mockup tool. Pair each of 100 transparent PNG prints with three T-shirt PSD templates that have image Smart Objects. With sufficient balance, storage and monthly quota, confirm once in the web app. At 200 images per submission, it groups complete SKUs into 198 and 102 images. When all 300 images are ready, download one ZIP with 100 folders, each containing a flat lay, a model shot and a detail view.
+PSDGen ([psdgen.com](https://www.psdgen.com/)) helps online sellers create batch PSD mockups and offers AI image generation billed per delivered image. The free checklist below checks filenames locally. Pair each of 100 transparent PNG prints with three T-shirt PSD templates that have image Smart Objects. With sufficient balance, storage and monthly quota, confirm once in the web app. At 200 images per submission, it groups complete SKUs into 198 and 102 images. When all 300 images are ready, download one ZIP with 100 folders, each containing a flat lay, a model shot and a detail view.
 
 ### Check an English sample before ordering
 
