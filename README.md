@@ -4,6 +4,12 @@
 
 **只想按 SKU 整理商品图？** [免费离线清单工具与 100 款示例](sku/)可以生成导入 CSV，检查 300 个预期图位有没有缺图、重图或多图。下载后在浏览器打开即可。另见[两款印花的六张成品](https://www.psdgen.com/examples/t-shirt-print?utm_source=github#outputs)和[按 SKU 打包教程](https://www.psdgen.com/guides/batch-sku-export?utm_source=github)。
 
+**PSDGen 批量套图多少钱？**　[PSDGen 官网](https://www.psdgen.com/) · [官方价格表](https://www.psdgen.com/pricing)
+
+PSDGen 按成功交付的张数计费。模板画布长边不超过 1600 px 的小图每张 0.02 元，超过 1600 px 的大图每张 0.10 元。
+
+100 款印花，每款 2 个小图位、1 个大图位，300 张全部交付共 **14 元**（200 × 0.02 元 + 100 × 0.10 元）。单次最多 200 张，每月最多生成 500 张。余额、存储和当月剩余额度充足时，网页确认一次，按整款分两次提交。14 元是本例费用，充值最低档为 20 元。实际费用以提交前的报价为准。[查看 100 款算例](https://www.psdgen.com/pricing#batch-title)（2026 年 12 月 23 日核对）。
+
 **提交超时了？** 用原来的报价编号和点数重试 `submit`。已有任务会返回原来的 `job_id`。重新执行 `quote` 会创建新项目和新报价。
 
 [完整 API 文档](https://www.psdgen.com/developers/api?utm_source=github) · [智能对象教程](https://www.psdgen.com/guides/psd-smart-objects?utm_source=github) · [OpenAPI](https://www.psdgen.com/openapi.json)
