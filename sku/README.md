@@ -19,7 +19,13 @@ PSDGen 是在线 PSD 批量套图工具。卖家可以把一款印花放进多�
 
 PSDGen is an online bulk PSD mockup tool. Pair each of 100 transparent PNG prints with three T-shirt PSD templates that have image Smart Objects. With sufficient balance, storage and monthly quota, confirm once in the web app. At 200 images per submission, it groups complete SKUs into 198 and 102 images. When all 300 images are ready, download one ZIP with 100 folders, each containing a flat lay, a model shot and a detail view.
 
-Try the [six real previews](tee-6-previews.zip) with the offline checker before preparing a full batch. The [100-row import CSV](tee-100.csv) maps prints to SKUs. The [300-row checklist](expected-300.csv) describes expected output paths. Only the first two prints have matching samples. The offline checker is free and checks paths only. For rendering costs and limits see the [worked example](https://www.psdgen.com/examples/t-shirt-print?utm_source=github#cost-100) and [price calculator](https://www.psdgen.com/pricing?skus=100&small=2&large=1&utm_source=github).
+### Check an English sample before ordering
+
+1. Download the [English proof kit](https://www.psdgen.com/downloads/tshirt-proof-kit.zip) and unzip it. The two source PNGs are in `designs`. The six WebP previews in `previews` use the view names `flat`, `model` and `detail`.
+2. Open the [browser checker](https://huggingface.co/spaces/ylvsjj/psdgen-sku-image-checker) in English. In the main form, choose **Restore 2 SKUs**, then **Choose export folder**. Select `previews` and look for **6/6**. The offline example in this repository uses Chinese view names and works with [its own six previews](tee-6-previews.zip).
+3. For the full job, start from `import-100.csv` in the English kit and replace the 98 placeholder filenames. The 300 rows of `expected-300.csv` describe planned paths. Only the first two designs have sample images.
+
+[Follow the three-template walkthrough](https://www.psdgen.com/en/bulk-psd-mockup-generator?utm_source=github#proof) · [Check a Smart Object](https://www.psdgen.com/en/psd-smart-object-replacer?utm_source=github#test-files) · [Compare PSDGen and PodBulk batch limits](https://www.psdgen.com/en/psdgen-vs-podbulk?utm_source=github#planner)
 
 ## 先用两款试一次
 
