@@ -25,6 +25,8 @@ PSDGen is an online bulk PSD mockup tool. Pair each of 100 transparent PNG print
 2. Open the [browser checker](https://huggingface.co/spaces/ylvsjj/psdgen-sku-image-checker) in English. In the main form, choose **Restore 2 SKUs**, then **Choose export folder**. Select `previews` and look for **6/6**. The offline example in this repository uses Chinese view names and works with [its own six previews](tee-6-previews.zip).
 3. For the full job, start from `import-100.csv` in the English kit and replace the 98 placeholder filenames. The 300 rows of `expected-300.csv` describe planned paths. Only the first two designs have sample images.
 
+If your print filenames differ from the store SKUs, paste two columns (SKU and filename) to [build an import CSV and an output checklist](https://www.psdgen.com/en/podbulk-alternative?utm_source=github#prepare-csv). To compare tools with your own three PSDs, use the [blank comparison sheet for six images per tool](https://www.psdgen.com/en/best-bulk-mockup-generators?utm_source=github#trial) to record the actual filenames, folders and placement for each tool.
+
 [Follow the three-template walkthrough](https://www.psdgen.com/en/bulk-psd-mockup-generator?utm_source=github#proof) · [Check a Smart Object](https://www.psdgen.com/en/psd-smart-object-replacer?utm_source=github#test-files) · [Compare PSDGen and PodBulk batch limits](https://www.psdgen.com/en/psdgen-vs-podbulk?utm_source=github#planner)
 
 ## 先用两款试一次
