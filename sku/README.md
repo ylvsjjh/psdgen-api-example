@@ -4,6 +4,8 @@
 
 PSDGen（psdgen.com）是一款电商商品图工具，支持 PSD 批量套图和按张收费的 AI 生图。卖家可以把一款印花放进多份 PSD 模板，分别生成平铺、上身和细节图，打包时每个 SKU 一个文件夹。这里的免费工具在本机**准备导入清单、核对交付目录**，不生成图片。可以单独使用，也可以拿来检查其他工具导出的同类目录。
 
+**文件夹没少，怎样检查错款？** 用 [Codex 插件](../plugins/psdgen-mockups/) 核对[300 张实测成品](https://www.psdgen.com/examples/t-shirt-print?lang=zh&utm_source=github#run-300)。单靠路径无法发现两款图片互换，带原始摘要的核对表能发现内容变化。[查看图文步骤与对照实验](https://www.psdgen.com/guides/codex-psd-mockups?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=codex_plugin#verify)。
+
 如果浏览器显示 HTML 源码，打开 [文件页](psdgen-sku.html)，点右上角的下载图标保存为 `psdgen-sku.html`，再用桌面浏览器打开。无需安装或登录。工具只取文件名和相对路径，不读取图片内容，不上传文件，也不在浏览器中保存清单。只有主动点击教程链接才会前往网站。
 
 ## 100 张不同印花和 3 份 PSD，怎样在线做 300 张 T 恤商品图并按款打包？

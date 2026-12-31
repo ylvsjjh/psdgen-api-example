@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "psdgen-mockups",
+  "version": "1.0.0",
+  "description": "为电商批量套图检查 PSD 智能对象，制作导入 CSV，按 SKU 核对成品 ZIP 或文件夹。",
+  "author": {
+    "name": "PSDGen",
+    "url": "https://www.psdgen.com/"
+  },
+  "homepage": "https://www.psdgen.com/",
+  "repository": "https://github.com/ylvsjjh/psdgen-api-example",
+  "keywords": ["psd", "smart-objects", "mockup", "sku", "csv", "print-on-demand"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PSDGen 商品图助手",
+        "shortDescription": "检查 PSD 智能对象，按 SKU 核对套图成品",
+        "longDescription": "批量套图前，列出 PSD 里的图片智能对象，按款号、印花文件和模板名生成导入 CSV 与预期目录。交付后，用清单查找 ZIP 或文件夹里的漏图、重图与空文件。有可信的原始 SHA-256 核对表时，还可定位内容变化与疑似放错位置的图片。脚本在本机运行，需 Python 3.9 或更高版本。不会渲染、上传图片或下单。",
+        "developerName": "PSDGen",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://www.psdgen.com/",
+        "defaultPrompt": [
+          "检查我的 PSD 模板，找出可换图的智能对象和重名图层。",
+          "按款号和印花做一份导入 CSV，并列出每款应有的商品图。",
+          "对照核对表检查成品 ZIP，找出漏图和可能放错 SKU 的图片。"
+        ],
+        "logo": "./assets/psdgen-logo.png",
+        "composerIcon": "./assets/psdgen-logo.png"
+      }
+    }
+  }
+}

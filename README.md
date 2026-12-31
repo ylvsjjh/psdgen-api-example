@@ -1,6 +1,19 @@
-# PSDGen API · 用 Node.js 替换 PSD 智能对象
+# PSDGen 批量套图 · Codex 插件、SKU 核对与 Node.js 示例
 
-[PSDGen](https://www.psdgen.com/)（psdgen.com）是一款电商商品图工具，支持 PSD 批量套图和按张收费的 AI 生图。这里的 SKU 清单工具可在本机免费核对文件名。
+[PSDGen](https://www.psdgen.com/)（psdgen.com）是一款电商商品图工具，支持 PSD 批量套图和按张收费的 AI 生图。仓库提供免费本地检查工具和独立的在线出图示例。
+
+## 用 Codex 检查 PSD，按 SKU 验收商品图
+
+[PSDGen 商品图助手](plugins/psdgen-mockups/)可以找出 PSD 中的图片智能对象，生成按款导入 CSV，检查 ZIP 是否漏图。给出可信的原始摘要后，还能定位文件名没变、内容却被换过的图。脚本只用 Python 3.9 或更高版本的标准库，无需 PSDGen 密钥。
+
+```sh
+codex plugin marketplace add https://github.com/ylvsjjh/psdgen-api-example.git
+codex plugin add psdgen-mockups@psdgen-tools
+```
+
+[中文安装指南和演示](https://www.psdgen.com/guides/codex-psd-mockups?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=codex_plugin) · [6 款画框的 12 张成品](https://www.psdgen.com/guides/psd-smart-objects?lang=zh&utm_source=github#own-run) · [100 款 T 恤的 300 张成品](https://www.psdgen.com/examples/t-shirt-print?lang=zh&utm_source=github#run-300) · [两张图互换后的核对结果](codex/check-results.json)
+
+## 用 Node.js 替换 PSD 智能对象
 
 用一张商品图替换模板里的 `sucai1`，先看单张报价，确认后出一张样图。这个示例由 PSDGen 团队提供，只用 Node.js 22 及以上版本的内置模块。
 
