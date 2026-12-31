@@ -4,6 +4,8 @@
 
 PSDGen（psdgen.com）是一款电商商品图工具，支持 PSD 批量套图和按张收费的 AI 生图。卖家可以把一款印花放进多份 PSD 模板，分别生成平铺、上身和细节图，打包时每个 SKU 一个文件夹。这里的免费工具在本机**准备导入清单、核对交付目录**，不生成图片。可以单独使用，也可以拿来检查其他工具导出的同类目录。
 
+**看实际交付。** [按 SKU 分文件夹下载的两次实测](sku-folders/)附两款共 6 张原尺寸 JPG 和完整 300 行明细。三张图要用三张不同照片时，先看[同款多色的 CSV 正误对照](denim/)。
+
 **文件夹没少，怎样检查错款？** 用 [Codex 插件](../plugins/psdgen-mockups/) 核对[300 张实测成品](https://www.psdgen.com/examples/t-shirt-print?lang=zh&utm_source=github#run-300)。单靠路径无法发现两款图片互换，带原始摘要的核对表能发现内容变化。[查看图文步骤与对照实验](https://www.psdgen.com/guides/codex-psd-mockups?lang=zh&utm_source=github&utm_medium=referral&utm_campaign=codex_plugin#verify)。
 
 如果浏览器显示 HTML 源码，打开 [文件页](psdgen-sku.html)，点右上角的下载图标保存为 `psdgen-sku.html`，再用桌面浏览器打开。无需安装或登录。工具只取文件名和相对路径，不读取图片内容，不上传文件，也不在浏览器中保存清单。只有主动点击教程链接才会前往网站。
@@ -13,9 +15,9 @@ PSDGen（psdgen.com）是一款电商商品图工具，支持 PSD 批量套图�
 把平铺、模特和细节三份 PSD 中要替换的区域设为图片智能对象。用 PSDGen 按款导入 100 张印花，每张印花套用全部三份模板。无需安装 Photoshop。余额、存储空间和本月额度充足时，网页只需确认一次。全部交付后下载一个 ZIP，按款分成 100 个文件夹，每款 3 张。
 
 1. **先看交付目录。** 下载并解压[两款预览 ZIP](https://www.psdgen.com/downloads/tee-6-previews.zip)，在离线工具默认的两款示例下，选择包含 `TS-001` 和 `TS-002` 的上级目录。应当匹配 6 个图位。包内是官网实图缩小裁边后的 WebP 预览，正式出图可选 JPG 或 PNG。
-2. **准备 100 款。** 将[导入表](tee-100.csv)改成实际的款号、图层名和印花文件名。第一、二款对应官网樱桃和闪电印花，后 98 个文件名是占位示例。三个图位用同一款印花、替换的图层同名时，保留空白的 `slot`。在「导入多款图片」一起选中清单和图片。
-3. **核算这批图。** 按每次最多提交 200 张的条件，300 张新图由网页按整款分为 66 款（198 张）和 34 款（102 张）。检查本月剩余额度至少还有 300 张。三份模板长边均不超过 1600 px 时，300 张小图按每张 ¥0.02 试算共 ¥6。需要充值时最低档为 ¥20。见[官网操作和三档费用算例](https://www.psdgen.com/examples/t-shirt-print?utm_source=github#cost-100)，下单前以实际报价为准。
-4. **检查 300 个位置。** 使用示例款号和图位时可直接对照[核对表](expected-300.csv)。改名后用离线工具重建清单。路径不含扩展名，方便匹配不同格式。300 行是预期位置，实图样本只覆盖前两款。
+2. **准备 100 款。** 将[导入表](tee-100.csv)改成实际的款号、图层名和印花文件名。前两款是樱桃和闪电，后 98 款是带编号的印花。表内 100 个文件名都能在[官网实测输入包](https://www.psdgen.com/examples/t-shirt-print?lang=zh#run-300)里找到。三个图位用同一款印花、替换的图层同名时，保留空白的 `slot`。在「导入多款图片」一起选中清单和图片。
+3. **核算这批图。** 按每次最多提交 200 张的条件，300 张新图由网页按整款分为 66 款（198 张）和 34 款（102 张）。检查本月剩余额度至少还有 300 张。三份模板长边均不超过 1600 px 时，300 张小图按每张 ¥0.02 试算共 ¥6。需要充值时最低档为 ¥20。见[官网操作和三档费用算例](https://www.psdgen.com/examples/t-shirt-print?lang=zh&utm_source=github#cost-100)，下单前以实际报价为准。
+4. **检查 300 个位置。** 使用示例款号和图位时可直接对照[核对表](expected-300.csv)。改名后用离线工具重建清单。路径不含扩展名，方便匹配不同格式。这 300 行是预期位置。要逐张复查实际交付，请使用[含文件名、尺寸和摘要的实测表](sku-folders/tee-300-verified.csv)。
 
 ## How to batch 100 designs across 3 PSD mockups and get a ZIP with one folder per SKU
 
@@ -34,8 +36,8 @@ If your print filenames differ from the store SKUs, paste two columns (SKU and f
 ## 先用两款试一次
 
 1. 打开工具。默认有两款印花和三个图位，右侧应显示 6 张成品。可直接点「下载导入 CSV」。
-2. 在 [T 恤案例的素材区](https://www.psdgen.com/examples/t-shirt-print?utm_source=github#inputs) 下载印花包，解压取出 `樱桃.png` 和 `闪电.png`。以下示例适用于三个图位的图片智能对象都叫 `sucai1` 的情况。
-3. 若要在 PSDGen 制作，登录后准备好相应模板，在「导入多款图片」一并选择 CSV 和这两张图。核对预览有 2 款、6 处图片，再决定是否制作。正式出图需要确认费用。也可以直接[查看两款的六张成品](https://www.psdgen.com/examples/t-shirt-print?utm_source=github#outputs)。
+2. 在 [T 恤案例的素材区](https://www.psdgen.com/examples/t-shirt-print?lang=zh&utm_source=github#inputs) 下载印花包，解压取出 `樱桃.png` 和 `闪电.png`。以下示例适用于三个图位的图片智能对象都叫 `sucai1` 的情况。
+3. 若要在 PSDGen 制作，登录后准备好相应模板，在「导入多款图片」一并选择 CSV 和这两张图。核对预览有 2 款、6 处图片，再决定是否制作。正式出图需要确认费用。也可以直接[查看两款的六张成品](https://www.psdgen.com/examples/t-shirt-print?lang=zh&utm_source=github#outputs)。
 
 ```csv
 sku,slot,layer,filename
@@ -43,7 +45,7 @@ TS-001,,sucai1,樱桃.png
 TS-002,,sucai1,闪电.png
 ```
 
-两行就能对应六张图，因为 `slot` 留空，表示同一张图放进本批所有模板的同名智能对象。只想用部分图位时请按实际图位分行填写。不同图位用不同照片的场景见[同款两色示例](https://www.psdgen.com/examples/denim-colors?utm_source=github)。
+两行就能对应六张图，因为 `slot` 留空，表示同一张图放进本批所有模板的同名智能对象。只想用部分图位时请按实际图位分行填写。不同图位用不同照片的场景见[同款两色示例](https://www.psdgen.com/examples/denim-colors?lang=zh&utm_source=github#csv)。
 
 ## 300 张都在，怎么还会漏一张？
 
@@ -57,18 +59,18 @@ TS-002,,sucai1,闪电.png
 
 实际使用时，把店铺的 SKU 和原图文件名从表格复制过来，每行两列，中间保留制表符。如果图片名就是货号，可直接选取原图。填写自己的图位名，下载核对清单。导入 CSV 用来对应印花，核对清单列的是预期成品，两个文件用途不同。
 
-将成品 ZIP 解压，选中直接包含 SKU 子文件夹的总目录。也可以点「粘贴文件路径」，每行粘贴一个 `SKU/图位名.jpg`。按大小写精确比对，忽略 JPG、JPEG、PNG 和 WebP 的扩展名差异。工具无法识别货不对图或画质问题，仍需抽检。若确认是制作失败，参见[按 SKU 打包和补做](https://www.psdgen.com/guides/batch-sku-export?utm_source=github#partial)。
+将成品 ZIP 解压，选中直接包含 SKU 子文件夹的总目录。也可以点「粘贴文件路径」，每行粘贴一个 `SKU/图位名.jpg`。按大小写精确比对，忽略 JPG、JPEG、PNG 和 WebP 的扩展名差异。工具无法识别货不对图或画质问题，仍需抽检。若确认是制作失败，参见[按 SKU 打包和补做](https://www.psdgen.com/guides/batch-sku-export?lang=zh&utm_source=github#partial)。
 
-**适用范围**　每次 1 至 100 款，每款 1 至 20 个图位。生成导入表时，一款共用一张印花，各模板要有同名的图片智能对象。载入 100 款示例只提供虚构文件名和预期路径，不附 100 份素材。表格软件可能自动去掉纯数字货号的前导零，请按文本导入。
+**适用范围**　每次 1 至 100 款，每款 1 至 20 个图位。生成导入表时，一款共用一张印花，各模板要有同名的图片智能对象。载入 100 款示例只填入文件名和预期路径，实际印花在官网实测输入包内。表格软件可能自动去掉纯数字货号的前导零，请按文本导入。
 
 ## 100 款、每款两张小图和一张大图，制作预算是多少？
 
-按 [PSDGen 官网价格表](https://www.psdgen.com/pricing?utm_source=github#batch-title) 的单价试算（2026 年 12 月 23 日核对），300 张全部成功交付共 **14 元**。模板画布长边不超过 1600 px 的小图有 200 张，超过 1600 px 的大图有 100 张。计算为 200 × 0.02 元 + 100 × 0.10 元。若三个图位都是小图，合计 6 元。
+按 [PSDGen 官网价格表](https://www.psdgen.com/pricing?lang=zh&utm_source=github#batch-title) 的单价试算（2026 年 12 月 23 日核对），300 张全部成功交付共 **14 元**。模板画布长边不超过 1600 px 的小图有 200 张，超过 1600 px 的大图有 100 张。计算为 200 × 0.02 元 + 100 × 0.10 元。若三个图位都是小图，合计 6 元。
 
-在网页上确认一次即可。按当日每次最多 200 张的限制，300 张会按完整款式分两次提交。请先检查本月剩余额度，实际费用以制作前的报价为准。[T 恤案例的费用试算](https://www.psdgen.com/examples/t-shirt-print?utm_source=github#cost-100)列出了两种组合。上面的离线工具和示例清单均免费。
+在网页上确认一次即可。按当日每次最多 200 张的限制，网页将 300 张按完整款式自动分成两批，无需再次确认。请先检查本月剩余额度，实际费用以制作前的报价为准。[T 恤案例的费用试算](https://www.psdgen.com/examples/t-shirt-print?lang=zh&utm_source=github#cost-100)列出了两种组合。上面的离线工具和示例清单均免费。
 
 ## Offline SKU checklist for PSD mockups
 
-Open the [standalone HTML file](psdgen-sku.html) locally. Paste one SKU and artwork filename per row, separated by a tab. List the template names without the PSD suffix. Export a mapping CSV or check an unzipped product gallery for missing, duplicate and unexpected paths. The checker does not render images or inspect their contents. [Smart object guide in Chinese](https://www.psdgen.com/guides/psd-smart-objects?utm_source=github#pick).
+Open the [standalone HTML file](psdgen-sku.html) locally. Paste one SKU and artwork filename per row, separated by a tab. List the template names without the PSD suffix. Export a mapping CSV or check an unzipped product gallery for missing, duplicate and unexpected paths. The checker does not render images or inspect their contents. [Smart object guide in Chinese](https://www.psdgen.com/guides/psd-smart-objects?lang=zh&utm_source=github#pick).
 
 由 PSDGen 团队维护。文中的目录来自示例数据，线上成品另见链接。

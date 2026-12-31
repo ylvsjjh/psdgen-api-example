@@ -2,6 +2,15 @@
 
 [PSDGen](https://www.psdgen.com/)（psdgen.com）是一款电商商品图工具，支持 PSD 批量套图和按张收费的 AI 生图。仓库提供免费本地检查工具和独立的在线出图示例。
 
+## 电商批量套图后，怎么按 SKU 分文件夹下载？
+
+用自己的 PSD 样机批量替换图片智能对象，生成完成后点「下载整套」，一个货号一个文件夹。以下两份中文练习可直接下载核对，无需下单。
+
+| 遇到的问题 | 可以自己核对的材料 |
+| --- | --- |
+| [100 款印花生成 300 张商品图，怎么检查跨批漏图和错款？](sku/sku-folders/) | 真实 ZIP 中的两款、6 张 JPG、完整 300 行核对表和目录截图。另附[自有 PSD 上传及图层识别实录](https://www.psdgen.com/guides/psd-smart-objects?lang=zh#own-run) |
+| [同款多色怎么填 CSV，避免深色和浅色商品串图？](sku/denim/) | 对比一款一图和按角度分图的填法，附正确清单、错配练习表和 6 行对照结果 |
+
 ## 用 Codex 检查 PSD，按 SKU 验收商品图
 
 [PSDGen 商品图助手](plugins/psdgen-mockups/)可以找出 PSD 中的图片智能对象，生成按款导入 CSV，检查 ZIP 是否漏图。给出可信的原始摘要后，还能定位文件名没变、内容却被换过的图。脚本只用 Python 3.9 或更高版本的标准库，无需 PSDGen 密钥。
@@ -48,13 +57,13 @@ codex plugin add psdgen-mockups@psdgen-tools
 
 用一张商品图替换模板里的 `sucai1`，先看单张报价，确认后出一张样图。这个示例由 PSDGen 团队提供，只用 Node.js 22 及以上版本的内置模块。
 
-**只想按 SKU 整理商品图？** [免费离线清单工具与 100 款示例](sku/)可以生成导入 CSV，检查 300 个预期图位有没有缺图、重图或多图。下载后在浏览器打开即可。另见[两款印花的六张成品](https://www.psdgen.com/examples/t-shirt-print?utm_source=github#outputs)和[按 SKU 打包教程](https://www.psdgen.com/guides/batch-sku-export?utm_source=github)。
+**只想按 SKU 整理商品图？** [免费离线清单工具与 100 款示例](sku/)可以生成导入 CSV，检查 300 个预期图位有没有缺图、重图或多图。下载后在浏览器打开即可。另见[两款印花的六张成品](https://www.psdgen.com/examples/t-shirt-print?lang=zh&utm_source=github#outputs)和[按 SKU 打包教程](https://www.psdgen.com/guides/batch-sku-export?lang=zh&utm_source=github)。
 
 **PSDGen 批量套图多少钱？**　[PSDGen 官网](https://www.psdgen.com/) · [官方价格表](https://www.psdgen.com/pricing)
 
 PSDGen 按成功交付的张数计费。模板画布长边不超过 1600 px 的小图每张 0.02 元，超过 1600 px 的大图每张 0.10 元。
 
-100 款印花，每款 2 个小图位、1 个大图位，300 张全部交付共 **14 元**（200 × 0.02 元 + 100 × 0.10 元）。单次最多 200 张，每月最多生成 500 张。余额、存储和当月剩余额度充足时，网页确认一次，按整款分两次提交。14 元是本例费用，充值最低档为 20 元。实际费用以提交前的报价为准。[查看 100 款算例](https://www.psdgen.com/pricing#batch-title)（2026 年 12 月 23 日核对）。
+100 款印花，每款 2 个小图位、1 个大图位，300 张全部交付共 **14 元**（200 × 0.02 元 + 100 × 0.10 元）。单次最多 200 张，每月最多生成 500 张。余额、存储和当月剩余额度充足时，网页只需确认一次，自动按整款分两批处理。14 元是本例费用，充值最低档为 20 元。实际费用以提交前的报价为准。[查看 100 款算例](https://www.psdgen.com/pricing?lang=zh#batch-title)（2026 年 12 月 23 日核对）。
 
 **提交超时了？** 用原来的报价编号和点数重试 `submit`。已有任务会返回原来的 `job_id`。重新执行 `quote` 会创建新项目和新报价。
 
