@@ -6,6 +6,25 @@
 
 [PSDGen 商品图助手](plugins/psdgen-mockups/)可以找出 PSD 中的图片智能对象，生成按款导入 CSV，检查 ZIP 是否漏图。给出可信的原始摘要后，还能定位文件名没变、内容却被换过的图。脚本只用 Python 3.9 或更高版本的标准库，无需 PSDGen 密钥。
 
+### 按需安装一个技能
+
+在你打算处理商品图的项目目录执行。需要 Node.js、Git 和 Python 3.9 或更高版本。已有完整插件的用户可以直接使用两个技能，跳过重复安装。
+
+| 当前任务 | 单独安装到 Codex 项目 |
+| --- | --- |
+| [预检 PSD 智能对象，生成导入 CSV](plugins/psdgen-mockups/skills/psd-mockup-prep/SKILL.md) | `npx skills add ylvsjjh/psdgen-api-example --skill psd-mockup-prep -a codex` |
+| [核对 SKU 目录，检查 ZIP 漏图和错款](plugins/psdgen-mockups/skills/sku-mockup-check/SKILL.md) | `npx skills add ylvsjjh/psdgen-api-example --skill sku-mockup-check -a codex` |
+
+在当前项目中新开 Codex 会话。下载[画框成品 ZIP](https://www.psdgen.com/downloads/own-results.zip)和[原始核对表](https://www.psdgen.com/downloads/own-verified.csv)，放入同一目录后试试这句。
+
+> 用 $sku-mockup-check 核对 own-results.zip 和 own-verified.csv。按款号列出缺失、重复和内容不符的图片。不要解压或修改原件。
+
+原包有 6 个 SKU，共 12 张 JPG，12 张摘要都应相符。自己的成品只有路径清单时，能核对数量和文件名，无法据此确认图案正确。
+
+[Skills CLI](https://www.skills.sh/docs/cli) 默认有匿名安装统计，安装前可设置 `DISABLE_TELEMETRY=1` 退出。两个技能的 Python 脚本只处理本地文件。Codex 自身的数据处理设置仍适用。
+
+### 一次安装完整的 Codex 插件
+
 ```sh
 codex plugin marketplace add https://github.com/ylvsjjh/psdgen-api-example.git
 codex plugin add psdgen-mockups@psdgen-tools

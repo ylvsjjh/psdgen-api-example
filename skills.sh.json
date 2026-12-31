@@ -1,0 +1,11 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "paths": ["./plugins/psdgen-mockups/skills"],
+  "groupings": [
+    {
+      "title": "PSDGen 商品图",
+      "description": "批量套图前检查 PSD 智能对象与 SKU 清单，交付后核对商品图 ZIP。",
+      "skills": ["psd-mockup-prep", "sku-mockup-check"]
+    }
+  ]
+}
