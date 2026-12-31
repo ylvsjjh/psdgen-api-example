@@ -1,6 +1,7 @@
 """Offline import and delivery plan checks using two generated PSD fixtures."""
 import base64
 import csv
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -50,6 +51,7 @@ class TestPrepare(unittest.TestCase):
              str(self.front), str(second or self.detail)],
             cwd=self.root, capture_output=True, timeout=10)
         self.assertEqual(result.returncode, code, result.stdout + result.stderr)
+        return result
 
     def read_csv(self, name):
         with (self.out / name).open(encoding="utf-8-sig", newline="") as stream:
@@ -97,6 +99,17 @@ class TestPrepare(unittest.TestCase):
             with self.subTest(sku=sku, filename=filename):
                 self.invoke(SHORT, [self.rows[0], (sku, filename)], 2)
                 self.assertFalse(self.out.exists())
+
+    def test_local_labels_are_not_echoed_to_the_agent(self):
+        self.front = self.front.rename(self.root / "Customer sample draft.psd")
+        result = self.invoke(SHORT, self.rows, 0)
+        summary = json.loads(result.stdout)
+        self.assertEqual(summary["图位数"], 2)
+        self.assertEqual(summary["预计张数"], 12)
+        self.assertNotIn("Customer sample", str(summary))
+        self.assertNotIn(self.rows[0][0], str(summary))
+        self.assertNotIn(self.rows[0][1], str(summary))
+        self.assertEqual(self.read_csv("expected.csv")[1][1], self.front.stem)
 
     def test_existing_output_untouched(self):
         self.out.mkdir()

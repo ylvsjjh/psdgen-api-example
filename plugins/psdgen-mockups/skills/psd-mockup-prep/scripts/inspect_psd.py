@@ -156,9 +156,10 @@ def inspect_file(path):
         require((info.st_mtime_ns, info.st_size) == (after.st_mtime_ns, after.st_size),
                 "预检期间文件已变动，请重试。")
     counts = Counter(name for name, smart, _, _ in layers if smart)
-    # Path-like names can expose private folder names. They cannot be valid layer keys.
-    aliases = {name: f"（路径已隐藏 {i}）" for i, name in enumerate(counts, 1)
-               if "/" in name or "\\" in name}
+    # Keep invalid layer labels (paths, sentences, markup) out of reports.
+    # Use the same identifier for repeats so duplicate counts stay meaningful.
+    aliases = {name: f"（隐藏名称 {i}）" for i, name in enumerate(counts, 1)
+               if not re.fullmatch("[A-Za-z][A-Za-z0-9]*", name)}
     objects = []
     candidates = []
     for name, smart, linked, legacy in layers:
@@ -183,7 +184,8 @@ def inspect_file(path):
         candidate = valid and not text and not linked
         if candidate and name not in candidates:
             candidates.append(name)
-        objects.append({"图层名": aliases.get(name, name), "图片候选": candidate, "提示": tips})
+        objects.append({"对象序号": len(objects) + 1, "图层名": aliases.get(name, name),
+                        "图片候选": candidate, "提示": tips})
     return {"宽": width, "高": height, "普通图层数": len(layers) - len(objects),
             "智能对象数": len(objects), "图片图层名": candidates,
             "重名": {aliases.get(key, key): n for key, n in counts.items() if n > 1},
@@ -195,10 +197,21 @@ def main():
     parser.add_argument("files", nargs="+", type=Path, metavar="模板.psd")
     rows = []
     code = 0
-    for path in parser.parse_args().files:
-        row = {"文件": path.name.split("\\")[-1]}
+    for index, path in enumerate(parser.parse_args().files, 1):
+        row = {"模板序号": index}
         try:
             row.update(inspect_file(path))
+            # A long ASCII identifier can carry arbitrary text. Keep exact values
+            # available for local matching in prepare.py, never print them here.
+            masked = {}
+            for obj in row["智能对象"]:
+                key = obj["图层名"]
+                if len(key) > 64:
+                    masked.setdefault(key, f"（长名称 {obj['对象序号']}）")
+                    obj["图层名"] = masked[key]
+                    obj["提示"].append("名称过长，已隐藏。请在本机确认原名再生成清单。")
+            row["重名"] = {masked.get(k, k): n for k, n in row["重名"].items()}
+            row["图片图层名"] = [masked.get(k, k) for k in row["图片图层名"]]
             ok = bool(row["图片图层名"])
             row["状态"] = "有图片候选" if ok else "未找到合规图片候选"
             code = max(code, 0 if ok else 1)
@@ -209,7 +222,7 @@ def main():
             row["状态"] = "未完成检查。" + str(exc)
             code = 2
         rows.append(row)
-    report = {"模板": rows, "范围": "只检查主文档图层标记与命名。未访问外链、展开嵌入内容或验证渲染，请先试样。"}
+    report = {"模板": rows, "范围": "按输入顺序编号，仅显示最长 64 位的合规图层标识，其他名称用编号代替。只检查主文档图层标记与命名。未访问外链、展开嵌入内容或验证渲染，请先试样。"}
     text = json.dumps(report, ensure_ascii=False, indent=2)
     sys.stdout.buffer.write((text + "\n").encode("utf-8", errors="backslashreplace"))
     return code

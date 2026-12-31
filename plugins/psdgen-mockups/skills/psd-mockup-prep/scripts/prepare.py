@@ -121,7 +121,7 @@ def main():
             raise PlanError("输出目录已存在，请另选新名称。") from None
         write_csv(args.out / "import.csv", FULL, imports)
         write_csv(args.out / "expected.csv", ["sku", "slot", "path"], plan)
-        report = {"款数": len(imports), "图位": slots, "预计张数": len(plan),
+        report = {"款数": len(imports), "图位数": len(slots), "预计张数": len(plan),
                   "范围": "按模板名规划图位，只查印花文件名和非空状态，未验证像素、渲染或上传。"}
         sys.stdout.buffer.write((json.dumps(report, ensure_ascii=False) + "\n").encode())
         return 0

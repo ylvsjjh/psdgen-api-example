@@ -66,7 +66,7 @@ class TestPSD(unittest.TestCase):
         self.assertEqual(row["重名"], {"Art": 2})
         self.assertEqual(row["图片图层名"], ["Logo2", "Art"])
         self.assertIn("选填", row["智能对象"][0]["提示"][0])
-        self.assertEqual(row["智能对象"][1]["图层名"], "印花🐦")
+        self.assertIn("隐藏名称", row["智能对象"][1]["图层名"])
 
     def test_text_linked_and_flat(self):
         rows = self.check(1, document(layer("Title2"), layer("WenAn1"),
@@ -89,6 +89,19 @@ class TestPSD(unittest.TestCase):
         row, = self.check(1, document(layer(private), layer(private)))
         self.assertNotIn("local.png", str(row))
         self.assertEqual(list(row["重名"].values()), [2])
+
+    def test_only_compact_keys_and_indices_reach_the_summary(self):
+        note = "Untrusted layer text <b>draft</b>"
+        long_key = "A" * 80
+        psd = document(layer(note), layer(note), layer(long_key), layer(long_key), layer("Artwork"))
+        row, = self.check(0, psd)
+        for field in (note, long_key, "测试0.psd"):
+            self.assertNotIn(field, str(row))
+        self.assertEqual(row["模板序号"], 1)
+        self.assertEqual(row["图片图层名"][0], "Artwork")
+        self.assertEqual([obj["对象序号"] for obj in row["智能对象"]], list(range(1, 6)))
+        self.assertEqual(list(row["重名"].values()), [2, 2])
+        self.assertEqual(row["智能对象"][1]["图层名"], row["图片图层名"][1])
 
     def test_rle_lengths(self):
         doc = document(layer("Art"))[:-5]

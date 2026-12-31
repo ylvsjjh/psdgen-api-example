@@ -8,7 +8,7 @@
 
 ### 按需安装一个技能
 
-在你打算处理商品图的项目目录执行。需要 Node.js、Git 和 Python 3.9 或更高版本。已有完整插件的用户可以直接使用两个技能，跳过重复安装。
+在你打算处理商品图的项目目录执行。使用 Skills CLI 1.13.1 时，准备 Node.js 22.20 或更高版本、Git 和 Python 3.9 或更高版本。已有完整插件的用户可以直接使用两个技能，跳过重复安装。
 
 | 当前任务 | 单独安装到 Codex 项目 |
 | --- | --- |
@@ -22,6 +22,16 @@
 原包有 6 个 SKU，共 12 张 JPG，12 张摘要都应相符。自己的成品只有路径清单时，能核对数量和文件名，无法据此确认图案正确。
 
 [Skills CLI](https://www.skills.sh/docs/cli) 默认有匿名安装统计，安装前可设置 `DISABLE_TELEMETRY=1` 退出。两个技能的 Python 脚本只处理本地文件。Codex 自身的数据处理设置仍适用。
+
+### 在技能目录中查看
+
+| 目录 | 套图前检查模板 | 交付后核对图片 |
+| --- | --- | --- |
+| [skills.sh](https://www.skills.sh/ylvsjjh/psdgen-api-example) | [PSD 智能对象](https://www.skills.sh/ylvsjjh/psdgen-api-example/psd-mockup-prep) | [SKU 交付验收](https://www.skills.sh/ylvsjjh/psdgen-api-example/sku-mockup-check) |
+| AgentSkill.sh | [模板和脚本](https://agentskill.sh/@ylvsjjh/psd-mockup-prep) | [核对脚本](https://agentskill.sh/@ylvsjjh/sku-mockup-check) |
+| Agent-Skills.md | [预检说明](https://agent-skills.md/skills/ylvsjjh/psdgen-api-example/psd-mockup-prep) | [核对说明](https://agent-skills.md/skills/ylvsjjh/psdgen-api-example/sku-mockup-check) |
+
+目录中的版本可能滞后。检查外来模板时，请使用最新脚本。预检报告按输入顺序标记模板，隐藏不合规或过长的图层名。真实图位仍保留在本机交付清单中。
 
 ### 一次安装完整的 Codex 插件
 
