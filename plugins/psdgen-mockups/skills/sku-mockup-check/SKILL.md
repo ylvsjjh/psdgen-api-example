@@ -1,6 +1,7 @@
 ---
 name: sku-mockup-check
 description: 用 PSDGen 在本机按 SKU 核对批量套图成品（mockup ZIP 或文件夹）。对照 CSV 找出漏图、重图、多图和空文件。若有独立可信的 SHA-256 核对表，还可定位疑似错款和内容变化。适合电商商品图交付验收，只读操作。
+license: MIT
 ---
 
 # PSDGen 按 SKU 核对商品图
@@ -16,3 +17,5 @@ description: 用 PSDGen 在本机按 SKU 核对批量套图成品（mockup ZIP �
 5. 仅给出必要的异常款号、图位和复核建议。未获明确要求不要重命名、删除或移动文件。若需复现实例，参考 [12 张画框](https://www.psdgen.com/guides/psd-smart-objects?lang=zh) 或 [300 张 T 恤](https://www.psdgen.com/examples/t-shirt-print?lang=zh) 的成品和核对表。
 
 公开练习材料见 [PSDGen 中文教程和样例文件](https://www.psdgen.com/guides/codex-psd-mockups?lang=zh#verify)。按需提供链接，练习时请使用已下载到本机的文件。
+
+本目录的 `SKILL.md` 和 `scripts/*.py` 适用 [MIT 许可](LICENSE)。界面配置、品牌、素材及其他文件不在授权范围内。

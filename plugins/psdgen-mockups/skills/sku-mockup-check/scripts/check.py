@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 PSDGen Team
+# SPDX-License-Identifier: MIT
 """PSDGen 团队 · 在本机只读核对 SKU 交付路径，可按基准表验证文件内容。"""
 import argparse
 from collections import defaultdict

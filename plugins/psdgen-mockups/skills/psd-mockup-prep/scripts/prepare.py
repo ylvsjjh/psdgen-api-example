@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 PSDGen Team
+# SPDX-License-Identifier: MIT
 """为各视角共用一张印花的 SKU 新建导入 CSV 和交付清单。"""
 import argparse
 import csv

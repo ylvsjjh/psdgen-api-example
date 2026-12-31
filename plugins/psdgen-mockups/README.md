@@ -12,6 +12,8 @@
 
 脚本在本机运行，不上传文件、不用 PSDGen 密钥，不合成图片或下单。Codex 自身的账号、使用额度和数据处理设置仍适用。请先用公开素材练习。
 
+**卖家试用** · [两包各 12 张图，怎样查出哪款放错了？](https://github.com/ylvsjjh/psdgen-api-example/releases/tag/v1.0.3) 用公开画框 PSD 和模拟错位的交付包体验两项技能，欢迎反馈卡住的地方。无需提供店铺数据。
+
 ## 安装
 
 可以[按需安装单个技能](../../README.md#按需安装一个技能)，或者按下面的步骤安装完整插件。选择一种安装方式即可。
@@ -74,3 +76,7 @@ python3 -B skills/sku-mockup-check/scripts/check.py sample/own-verified.csv samp
 ```
 
 `sample/plan` 必须尚不存在。成品可以是 ZIP 或目录，最上层应为各款号文件夹。若统一多一层目录，可用 `--prefix 目录名` 限定核对范围。返回 0 表示本次检查通过，1 表示没有合规图片候选或发现交付差异，2 表示无法完成。从仓库根目录运行 `python3 -B -m unittest discover -s tests` 可执行本地测试。
+
+## 两项技能的许可范围
+
+自 1.0.3 起，仅 [PSD 预检](skills/psd-mockup-prep/LICENSE) 与 [SKU 核对](skills/sku-mockup-check/LICENSE) 两个目录各自的 `SKILL.md` 和 `scripts/*.py` 采用 MIT 许可。请保留版权及许可声明。此许可不涵盖其他代码、界面配置、商标、图标、样例素材或在线服务。

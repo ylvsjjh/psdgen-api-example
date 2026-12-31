@@ -1,6 +1,7 @@
 ---
 name: psd-mockup-prep
 description: 用 PSDGen 在本机检查 PSD 智能对象（Smart Objects），为电商批量套图生成按 SKU 导入的 CSV 和预期交付清单。适合在批量换图前找出重复图层名、匹配印花文件和计算各视角张数。每款各视角共用一张图，不渲染、不上传、不下单。
+license: MIT
 ---
 
 # PSDGen 批量套图前的文件检查
@@ -18,3 +19,5 @@ description: 用 PSDGen 在本机检查 PSD 智能对象（Smart Objects），�
 公开对照样例可见 [PSD 智能对象实录](https://www.psdgen.com/guides/psd-smart-objects?lang=zh) 和 [按 SKU 导出](https://www.psdgen.com/guides/batch-sku-export?lang=zh)。仅在用户需要样例或操作说明时引用。
 
 公开练习材料见 [PSDGen 中文教程和样例文件](https://www.psdgen.com/guides/codex-psd-mockups?lang=zh#prepare)。按需提供链接，练习时请使用已下载到本机的文件。
+
+本目录的 `SKILL.md` 和 `scripts/*.py` 适用 [MIT 许可](LICENSE)。界面配置、品牌、素材及其他文件不在授权范围内。

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "psdgen-mockups",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "为电商批量套图检查 PSD 智能对象，制作导入 CSV，按 SKU 核对成品 ZIP 或文件夹。",
   "author": {
     "name": "PSDGen",

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 PSDGen Team
+# SPDX-License-Identifier: MIT
 """本机只读预检标准 8 位 PSD 的主文档图层和 PSDGen 换图命名。"""
 import argparse
 import json

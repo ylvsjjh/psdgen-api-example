@@ -6,6 +6,8 @@
 
 [PSDGen 商品图助手](plugins/psdgen-mockups/)可以找出 PSD 中的图片智能对象，生成按款导入 CSV，检查 ZIP 是否漏图。给出可信的原始摘要后，还能定位文件名没变、内容却被换过的图。脚本只用 Python 3.9 或更高版本的标准库，无需 PSDGen 密钥。
 
+**卖家试用** · [两包各 12 张图，怎样查出哪款放错了？](https://github.com/ylvsjjh/psdgen-api-example/releases/tag/v1.0.3) 用公开画框 PSD 和模拟错位的交付包体验两项技能，欢迎反馈卡住的地方。无需提供店铺数据。
+
 ### 按需安装一个技能
 
 在你打算处理商品图的项目目录执行。使用 Skills CLI 1.13.1 时，准备 Node.js 22.20 或更高版本、Git 和 Python 3.9 或更高版本。已有完整插件的用户可以直接使用两个技能，跳过重复安装。
@@ -159,3 +161,7 @@ const idempotencyKey = 'sample-' + id;
 - **403 · `insufficient_scope`**　可以在 Postman 响应中查看 `error.details.required_scope`，再对照 `node run.mjs check` 输出的权限列表。若是其他错误码，按响应中的 `error.code` 查[常见错误](https://www.psdgen.com/developers/api?utm_source=github#errors)。
 - **报价已过期**　先确认原报价没有提交成功，再决定是否重新报价。
 - **只换了一张图，如何批量出图？**　这个示例只提交一张样图。批量生产前还要验收样张、发布模板，详见[模板发布与批量流程](https://www.psdgen.com/developers/api?utm_source=github#publish)。
+
+## 两项技能的许可范围
+
+自 1.0.3 起，仅 [PSD 预检](plugins/psdgen-mockups/skills/psd-mockup-prep/LICENSE) 与 [SKU 核对](plugins/psdgen-mockups/skills/sku-mockup-check/LICENSE) 两个目录各自的 `SKILL.md` 和 `scripts/*.py` 采用 MIT 许可。请保留版权及许可声明。此许可不涵盖其他代码、界面配置、商标、图标、样例素材或在线服务。
